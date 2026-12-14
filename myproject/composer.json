@@ -11,5 +11,10 @@
             "email": "santos.davidaaron06@gmail.com"
         }
     ],
-    "require": {}
+    "require": {},
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
 }
