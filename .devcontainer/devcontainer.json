@@ -4,5 +4,5 @@
   "features": {
     "ghcr.io/devcontainers/features/node:1": {}
   },
-  "forwardPorts": [8000]
+  "forwardPorts": [8000, 5173]
 }
