@@ -21,6 +21,24 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Local development
+
+From the `myproject` directory, create the local SQLite database and apply the migrations:
+
+```bash
+touch database/database.sqlite
+php artisan migrate
+```
+
+The SQLite database is local and is not committed; the migrations are tracked in the repository. Start the Laravel and Vite servers in separate terminals:
+
+```bash
+php artisan serve --host=0.0.0.0 --port=8000
+npm run dev -- --host 0.0.0.0
+```
+
+Open port 8000 for the Laravel app. Vite runs on port 5173.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
