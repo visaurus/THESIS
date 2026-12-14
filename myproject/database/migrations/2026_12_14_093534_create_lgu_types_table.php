@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('lgu_types', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+            $table->tinyIncrements('LGU_Type_ID');
+            $table->enum('Type_Name', ['Barangay','City', 'Municipality', 'Province']);
         });
     }
 

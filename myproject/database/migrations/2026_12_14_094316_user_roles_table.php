@@ -11,7 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::create('user_roles', function (Blueprint $table) {
+            $table->string('User_Role_ID')->primary();
+            $table->string('Role_Name');
+            $table->string('Role_Description')->nullable();
+            $table->dateTime('Updated_At')->nullable();
+        });
     }
 
     /**
@@ -19,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('user_roles');
     }
 };
