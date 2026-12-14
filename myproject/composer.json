@@ -1,10 +1,15 @@
 {
     "name": "codespace/myproject",
-    "description": "thesis project",
     "autoload": {
         "psr-4": {
             "Codespace\\Myproject\\": "src/"
         }
     },
+    "authors": [
+        {
+            "name": "aaronAlberich",
+            "email": "santos.davidaaron06@gmail.com"
+        }
+    ],
     "require": {}
 }
