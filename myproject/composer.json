@@ -2,6 +2,7 @@
     "name": "codespace/myproject",
     "autoload": {
         "psr-4": {
+            "App\\": "app/",
             "Codespace\\Myproject\\": "src/"
         }
     },
