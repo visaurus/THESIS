@@ -16,7 +16,7 @@
     <body>
         <h1>BLGF</h1>
 
-        <form action="{{ route('superadmin/superadmin_dashboard') }}" method="post">
+        <form action="/superadmin/superadmin_dashboard" method="post">
             @csrf
             <label for="email">Email:</label>
             <input type="text" id="email" name="email" placeholder="Type your email">
