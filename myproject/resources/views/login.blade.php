@@ -15,5 +15,16 @@
     </head>
     <body>
         <h1>BLGF</h1>
+
+        <form action="{{ route('superadmin/superadmin_dashboard') }}" method="post">
+            @csrf
+            <label for="email">Email:</label>
+            <input type="text" id="email" name="email" placeholder="Type your email">
+            <br><br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Type your password">
+            <br><br>
+            <button type="submit">Submit</button>
+        </form>
     </body>
 </html>
