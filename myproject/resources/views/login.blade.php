@@ -11,24 +11,32 @@
                     text-align: center;
                     color: black;
                 }
+
+                div {
+                    padding-top: 200px;
+                }
             </style>
     </head>
     <body>
-        <h1>BLGF</h1>
+        <div>
+            <h1>BLGF</h1>
 
-        <form action="/login" method="post">
-            @csrf
-            <label for="email">Email:</label>
-            <input type="text" id="email" name="email" placeholder="Type your email">
-            <br><br>
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" placeholder="Type your password">
-            <br><br>
-            <button type="submit">Login</button>
+            <form action="/login" method="post">
+                @csrf
+                <label for="email">Email Address</label>
+                <br><br>
+                <input type="text" id="email" name="email" placeholder="Type your email">
+                <br><br>
+                <label for="password">Password</label>
+                <br><br>
+                <input type="password" id="password" name="password" placeholder="Type your password">
+                <br><br>
+                <button type="submit">Login</button>
 
-            @error('email')
-            <p>{{ $message }}</p>
-            @enderror
-        </form>
+                @error('email')
+                <p>{{ $message }}</p>
+                @enderror
+            </form>
+        </div>
     </body>
 </html>
