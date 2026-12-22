@@ -16,7 +16,7 @@
     <body>
         <h1>BLGF</h1>
 
-        <form action="/superadmin/superadmin_dashboard" method="post">
+        <form action="/login" method="post">
             @csrf
             <label for="email">Email:</label>
             <input type="text" id="email" name="email" placeholder="Type your email">
@@ -24,7 +24,11 @@
             <label for="password">Password:</label>
             <input type="password" id="password" name="password" placeholder="Type your password">
             <br><br>
-            <button type="submit">Submit</button>
+            <button type="submit">Login</button>
+
+            @error('email')
+            <p>{{ $message }}</p>
+            @enderror
         </form>
     </body>
 </html>

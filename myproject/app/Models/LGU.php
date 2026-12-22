@@ -14,8 +14,8 @@ class LGU extends Model
     public $incrementing = false;
     protected $keyType = 'string';
     
-    const CREATED_AT = 'Created_At';
-    const UPDATED_AT = 'Updated_At';
+    // removed the const created at and updated at
+    public $timestamps = false;
 
     protected $fillable = [
         'LGU_ID',
