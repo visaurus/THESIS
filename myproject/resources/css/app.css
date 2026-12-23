@@ -10,17 +10,17 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-.superadmin_sidebar{
+.superadmin_sidebar, .systemadmin_sidebar, .chief_sidebar, .employee_sidebar, .lgu_sidebar{
     position: sticky;
     width: 250px;
     top: 0;
-    height: 100hv;
+    height: 100vh;
     padding: 20px;
 }
 
 .content{
     flex: 1;
-    min-height: 100hv;
+    min-height: 100vh;
     padding: 30px;
 }
 

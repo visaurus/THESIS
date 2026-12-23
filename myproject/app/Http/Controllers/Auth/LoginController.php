@@ -17,7 +17,9 @@ class LoginController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        $user = User::where('Email', $credentials['email'])->first();
+        $user = User::with('role')
+            ->where('Email', $credentials['email'])
+            ->first();
 
         if (! $user || ! Hash::check($credentials['password'], $user->Password)) {
             return back()
@@ -25,9 +27,30 @@ class LoginController extends Controller
                 ->onlyInput('email');
         }
 
+        if ($user->Account_Status !== 'Active' || $user->Locked_Until?->isFuture()) {
+            return back()
+                ->withErrors(['email' => 'Your account is not active. Please contact an administrator.'])
+                ->onlyInput('email');
+        }
+
+        $dashboardRoute = match (strtolower(trim($user->role?->Role_Name ?? ''))) {
+            'super admin', 'super administrator' => 'superadmin.dashboard',
+            'system admin', 'system administrator' => 'systemadmin.dashboard',
+            'ldmed chief' => 'chief.dashboard',
+            'ldmed employee' => 'employee.dashboard',
+            'lgu' => 'lgu.dashboard',
+            default => null,
+        };
+
+        if ($dashboardRoute === null) {
+            return back()
+                ->withErrors(['email' => 'Your account does not have a supported role.'])
+                ->onlyInput('email');
+        }
+
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('superadmin.dashboard');
+        return redirect()->route($dashboardRoute);
     }
 }

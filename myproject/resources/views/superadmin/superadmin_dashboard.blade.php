@@ -3,11 +3,7 @@
 
 @section('content')
 <div class="wrapper">
-    <h2>
-        Manage Accounts
-    </h2>
-
-    @endsection
-
-        <b>Welcome user!</b>
+    <h2>Dashboard</h2>
+    <p>Welcome, Super Administrator.</p>
 </div>
+@endsection

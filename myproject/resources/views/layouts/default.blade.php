@@ -13,9 +13,6 @@
     <main class="content">
         @yield('content')
     </main>
+    <footer></footer>
 </body>
-
-<footer>
-
-</footer>
 </html>
