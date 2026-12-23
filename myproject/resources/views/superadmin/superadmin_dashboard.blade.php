@@ -1,11 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>WELCOME USER!</h1>
-</body>
-</html>
+@extends('layouts.default')
+@include('layouts.superad_sidebar')
+
+@section('content')
+<div class="wrapper">
+    <h2>
+        Manage Accounts
+    </h2>
+
+    @endsection
+
+        <b>Welcome user!</b>
+</div>

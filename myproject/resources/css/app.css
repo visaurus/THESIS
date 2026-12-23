@@ -9,3 +9,22 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+.superadmin_sidebar{
+    position: sticky;
+    width: 250px;
+    top: 0;
+    height: 100hv;
+    padding: 20px;
+}
+
+.content{
+    flex: 1;
+    min-height: 100hv;
+    padding: 30px;
+}
+
+.wrapper{
+    display: flex;
+    align-items: flex-start;
+}
