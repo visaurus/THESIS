@@ -24,6 +24,22 @@
     padding: 30px;
 }
 
+.logout-form {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+}
+
+.logout-button {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 4px;
+    background: #b91c1c;
+    color: white;
+    cursor: pointer;
+}
+
 .wrapper{
     display: flex;
     align-items: flex-start;

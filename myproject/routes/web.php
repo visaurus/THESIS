@@ -66,3 +66,9 @@ Route::middleware(['auth', 'role:lgu'])
         Route::view('/dashboard', 'lgu.lgu_dashboard')
             ->name('dashboard');
     });
+
+// logging out
+
+Route::post('/logout', [LoginController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');

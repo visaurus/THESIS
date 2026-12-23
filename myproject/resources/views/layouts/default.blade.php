@@ -10,6 +10,10 @@
 
 <body>
     @yield('side')
+    <form class="logout-form" action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button class="logout-button" type="submit">Log out</button>
+    </form>
     <main class="content">
         @yield('content')
     </main>
