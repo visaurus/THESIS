@@ -6,7 +6,7 @@
 
     <ul>
         <li>
-            <a href="superadmin/superadmin_manage_accounts.blade.php">Manage Accounts</a>
+            <a href="{{ route('superadmin.accounts.index') }}">Manage Accounts</a>
         </li>
     </ul>
 </div>
