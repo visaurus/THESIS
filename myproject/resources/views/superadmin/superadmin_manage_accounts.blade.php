@@ -3,7 +3,5 @@
 @include('layouts.superad_sidebar')
 
 @section('content')
-<div class="wrapper">
-    <h2>Manage Accounts</h2>
-</div>
+@include('accounts.manage_content')
 @endsection

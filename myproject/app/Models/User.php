@@ -38,7 +38,7 @@ class User extends Authenticatable
         'Updated_At',
         'Failed_Attempt_Count',
         'Locked_Until',
-        'Account_Status'
+        'Account_Status',
     ];
 
     protected $hidden = [

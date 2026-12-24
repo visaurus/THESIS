@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\SuperAdminController;
 use App\Http\Controllers\Auth\SystemAdminController;
+use App\Http\Controllers\AccountController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -22,6 +23,8 @@ Route::middleware(['auth', 'role:super admin,super administrator'])
 
         Route::get('/manage-accounts', [SuperAdminController::class, 'manageAccounts'])
             ->name('accounts.index');
+        Route::post('/manage-accounts', [AccountController::class, 'store'])
+            ->name('accounts.store');
     });
 
 // for systemadmin
@@ -35,6 +38,8 @@ Route::middleware(['auth', 'role:system admin,system administrator'])
 
         Route::get('/manage-accounts', [SystemAdminController::class, 'manageAccounts'])
             ->name('accounts.index');
+        Route::post('/manage-accounts', [AccountController::class, 'store'])
+            ->name('accounts.store');
     });
 
 // for chief

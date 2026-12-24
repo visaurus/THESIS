@@ -39,6 +39,18 @@ npm run dev -- --host 0.0.0.0
 
 Open port 8000 for the Laravel app. Vite runs on port 5173.
 
+## Creating accounts
+
+After running the migrations, seed the local database to create the development administrator:
+
+```bash
+php artisan db:seed
+```
+
+The local seed data uses `superadmin@example.com` with password `password`; this is for development only and must not be used in a deployed environment. Start the app and Vite as shown above, sign in, and open **Manage Accounts** (at `/superadmin/manage-accounts` for a super admin or `/systemadmin/manage-accounts` for a system admin).
+
+Fill in the requested account details and choose a temporary password of at least 12 characters. Choose an LGU for an LGU account. Super admins may assign any existing role, including system administrator; system admins may create LDMED Chief, LDMED Employee, and LGU accounts, but cannot create super or system administrator accounts. New accounts are active immediately. The temporary password is saved as a secure hash in `users.Password`.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.

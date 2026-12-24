@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\AccountController as ManageAccountsController;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class SystemAdminController extends Controller
@@ -12,8 +14,8 @@ class SystemAdminController extends Controller
         return view('systemadmin.systemadmin_dashboard');
     }
 
-    public function manageAccounts(): View
+    public function manageAccounts(Request $request, ManageAccountsController $accounts): View
     {
-        return view('systemadmin.systemadmin_manage_accounts');
+        return $accounts->index($request);
     }
 }
