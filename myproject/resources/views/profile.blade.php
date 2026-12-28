@@ -46,6 +46,12 @@
         ?? (is_object($user->role) ? ($user->role->name ?? $roleKey) : ucfirst($roleKey));
 
     $statusDisplay = ucfirst((string) ($user->status ?? 'Active'));
+    $fullName = collect([
+        $user->First_Name,
+        $user->Middle_Name,
+        $user->Surname,
+        $user->Suffix_Name,
+    ])->filter()->implode(' ');
 @endphp
 
 <div class="min-h-screen bg-[#f3eef8] px-6 py-7">
@@ -67,14 +73,14 @@
                 <div class="rounded-xl border border-gray-200 bg-white px-5 py-4">
                     <div class="text-xs font-medium text-gray-400">Full name</div>
                     <div class="mt-1 text-sm font-semibold text-gray-900">
-                        {{ $user->name }}
+                        {{ $fullName }}
                     </div>
                 </div>
 
                 <div class="rounded-xl border border-gray-200 bg-white px-5 py-4">
                     <div class="text-xs font-medium text-gray-400">Email address</div>
                     <div class="mt-1 text-sm font-semibold text-gray-900">
-                        {{ $user->email }}
+                        {{ $user->Email }}
                     </div>
                 </div>
 
