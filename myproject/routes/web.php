@@ -26,6 +26,12 @@ Route::middleware(['auth', 'role:super admin,super administrator'])
             ->name('accounts.index');
         Route::post('/manage-accounts', [AccountController::class, 'store'])
             ->name('accounts.store');
+        Route::put('/manage-accounts/{account}', [AccountController::class, 'update'])
+            ->name('accounts.update');
+        Route::patch('/manage-accounts/{account}/status', [AccountController::class, 'updateStatus'])
+            ->name('accounts.status');
+        Route::delete('/manage-accounts/{account}', [AccountController::class, 'destroy'])
+            ->name('accounts.destroy');
     });
 
 // for systemadmin
@@ -41,6 +47,12 @@ Route::middleware(['auth', 'role:system admin,system administrator'])
             ->name('accounts.index');
         Route::post('/manage-accounts', [AccountController::class, 'store'])
             ->name('accounts.store');
+        Route::put('/manage-accounts/{account}', [AccountController::class, 'update'])
+            ->name('accounts.update');
+        Route::patch('/manage-accounts/{account}/status', [AccountController::class, 'updateStatus'])
+            ->name('accounts.status');
+        Route::delete('/manage-accounts/{account}', [AccountController::class, 'destroy'])
+            ->name('accounts.destroy');
     });
 
 // for chief

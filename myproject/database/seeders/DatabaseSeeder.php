@@ -31,6 +31,8 @@ class DatabaseSeeder extends Seeder
             );
         }
 
+        $this->call(NcrLguSeeder::class);
+
         $testUsers = [
             [
                 'First_Name' => 'Test',

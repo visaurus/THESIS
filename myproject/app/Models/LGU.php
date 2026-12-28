@@ -22,7 +22,8 @@ class LGU extends Model
         'LGU_Name',
         'LGU_Telephone_Number',
         'Income_Class',
-        'LGU_Type_ID'
+        'LGU_Type_ID',
+        'LGU_Parent_ID',
     ];
 
     // relationships
@@ -30,6 +31,16 @@ class LGU extends Model
     public function type(): BelongsTo
     {
         return $this->belongsTo(LGUType::class, 'LGU_Type_ID', 'LGU_Type_ID');
+    }
+
+    public function parentLgu(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'LGU_Parent_ID', 'LGU_ID');
+    }
+
+    public function childLgus(): HasMany
+    {
+        return $this->hasMany(self::class, 'LGU_Parent_ID', 'LGU_ID');
     }
 
     public function users(): HasMany
