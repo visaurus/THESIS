@@ -1,9 +1,12 @@
 @extends('layouts.default')
-@include('layouts.employee_sidebar')
+
+@section('sidebar')
+    @include('layouts.employee_sidebar')
+@endsection
 
 @section('content')
 <div class="wrapper">
     <h2>Dashboard</h2>
-    <p>Welcome, LDMED Employee.</p>
+    <p>Welcome, Employee.</p>
 </div>
 @endsection

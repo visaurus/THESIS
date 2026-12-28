@@ -1,10 +1,4 @@
 {{-- resources/views/layouts/superad_sidebar.blade.php --}}
-@include('layouts.sidebar_shell', [
-    'initials'  => 'SA',
-    'name'      => 'Super Administrator',
-    'roleLabel' => 'Super Administrator',
-])
-
 @section('sidebar-nav')
     @php $active = request()->routeIs('superadmin.dashboard'); @endphp
     <a href="{{ route('superadmin.dashboard') }}"
@@ -12,3 +6,9 @@
         Dashboard
     </a>
 @endsection
+
+@include('layouts.sidebar_shell', [
+    'initials'  => 'SA',
+    'name'      => 'Super Administrator',
+    'roleLabel' => 'Super Administrator',
+])

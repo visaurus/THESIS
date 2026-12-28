@@ -10,8 +10,6 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-@import "tailwindcss";
-
 @layer components {
     .app-shell {
         display: flex;

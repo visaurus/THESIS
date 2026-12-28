@@ -1,5 +1,8 @@
 @extends('layouts.default')
-@include('layouts.lgu_sidebar')
+
+@section('sidebar')
+    @include('layouts.lgu_sidebar')
+@endsection
 
 @section('content')
 <div class="wrapper">

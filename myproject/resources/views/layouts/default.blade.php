@@ -25,7 +25,9 @@
 @endphp
 
     <div class="flex min-h-screen">
-        @if ($sidebar)
+        @hasSection('sidebar')
+            @yield('sidebar')
+        @elseif ($sidebar)
             @include($sidebar)
         @endif
 
