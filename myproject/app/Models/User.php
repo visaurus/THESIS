@@ -16,14 +16,13 @@ class User extends Authenticatable
 
     protected $table = 'users';
     protected $primaryKey = 'User_ID';
-    public $incrementing = false;
-    protected $keyType = 'string';
+    public $incrementing = true;
+    protected $keyType = 'int';
 
     const CREATED_AT = 'Created_At';
     const UPDATED_AT = 'Updated_At';
 
     protected $fillable = [
-        'User_ID',
         'First_Name',
         'Middle_Name',
         'Surname',

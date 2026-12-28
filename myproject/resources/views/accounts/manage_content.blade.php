@@ -16,6 +16,7 @@
             <table class="min-w-full divide-y divide-gray-200 text-left text-sm">
                 <thead class="bg-gray-50 text-gray-600">
                     <tr>
+                        <th class="px-4 py-3 font-medium">User_ID</th>
                         <th class="px-4 py-3 font-medium">Name</th>
                         <th class="px-4 py-3 font-medium">Email</th>
                         <th class="px-4 py-3 font-medium">Role</th>
@@ -26,6 +27,7 @@
                 <tbody class="divide-y divide-gray-200">
                     @forelse ($accounts as $account)
                         <tr>
+                            <td class="whitespace-nowrap px-4 py-3">{{ $account->User_ID }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 {{ trim($account->First_Name.' '.$account->Middle_Name.' '.$account->Surname.' '.$account->Suffix_Name) }}
                             </td>
@@ -36,7 +38,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td class="px-4 py-3 text-gray-600" colspan="5">No accounts have been created.</td>
+                            <td class="px-4 py-3 text-gray-600" colspan="6">No accounts have been created.</td>
                         </tr>
                     @endforelse
                 </tbody>

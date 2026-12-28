@@ -15,7 +15,7 @@ return new class extends Migration
         // DEMOGRAPHIC INFORMATION 
 
         Schema::create('users', function (Blueprint $table) {
-            $table->string('User_ID')->primary();
+            $table->bigIncrements('User_ID');
             $table->string('First_Name');
             $table->string('Middle_Name')->nullable();
             $table->string('Surname');

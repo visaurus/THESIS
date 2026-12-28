@@ -67,7 +67,6 @@ class AccountController extends Controller
         }
 
         User::create([
-            'User_ID' => (string) Str::uuid(),
             'First_Name' => $data['First_Name'],
             'Middle_Name' => $data['Middle_Name'] ?? null,
             'Surname' => $data['Surname'],

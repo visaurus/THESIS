@@ -33,35 +33,30 @@ class DatabaseSeeder extends Seeder
 
         $testUsers = [
             [
-                'User_ID' => 'test-user',
                 'First_Name' => 'Test',
                 'Surname' => 'Employee',
                 'Email' => 'test@example.com',
                 'User_Role_ID' => 'ldmed_employee',
             ],
             [
-                'User_ID' => 'test-superadmin',
                 'First_Name' => 'Test',
                 'Surname' => 'Super Admin',
                 'Email' => 'superadmin@example.com',
                 'User_Role_ID' => 'super_admin',
             ],
             [
-                'User_ID' => 'test-systemadmin',
                 'First_Name' => 'Test',
                 'Surname' => 'System Admin',
                 'Email' => 'systemadmin@example.com',
                 'User_Role_ID' => 'system_admin',
             ],
             [
-                'User_ID' => 'test-chief',
                 'First_Name' => 'Test',
                 'Surname' => 'Chief',
                 'Email' => 'chief@example.com',
                 'User_Role_ID' => 'ldmed_chief',
             ],
             [
-                'User_ID' => 'test-lgu',
                 'First_Name' => 'Test',
                 'Surname' => 'LGU',
                 'Email' => 'lgu@example.com',

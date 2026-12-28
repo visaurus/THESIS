@@ -40,6 +40,8 @@ class AccountCreationTest extends TestCase
 
         $account = User::where('Email', 'new.employee@example.com')->firstOrFail();
 
+        $this->assertGreaterThan(0, $account->User_ID);
+        $this->assertIsInt($account->User_ID);
         $this->assertSame('system_admin', $account->User_Role_ID);
         $this->assertSame('Anne', $account->First_Name);
         $this->assertSame('Marie', $account->Middle_Name);
@@ -47,6 +49,12 @@ class AccountCreationTest extends TestCase
         $this->assertSame('Jr', $account->Suffix_Name);
         $this->assertSame('Active', $account->Account_Status);
         $this->assertTrue(Hash::check('Abcd123!', $account->Password));
+
+        $this->actingAs($admin)
+            ->get(route('superadmin.accounts.index'))
+            ->assertOk()
+            ->assertSee('User_ID')
+            ->assertSee((string) $account->User_ID);
     }
 
     public function test_super_admin_cannot_create_another_super_admin(): void
