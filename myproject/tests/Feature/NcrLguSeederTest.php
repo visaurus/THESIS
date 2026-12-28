@@ -31,15 +31,19 @@ class NcrLguSeederTest extends TestCase
             'LGU_Name' => 'Barangay 1',
             'LGU_Parent_ID' => 'ncr-caloocan',
         ]);
+        $this->assertDatabaseHas('lgu', [
+            'LGU_ID' => 'ncr-muntinlupa',
+            'Income_Class' => '2nd',
+        ]);
 
-        LGU::query()->whereKey('ncr-manila')->update([
+        LGU::query()->whereKey('ncr-caloocan-barangay-1')->update([
             'LGU_Telephone_Number' => '1234567890',
             'Income_Class' => 'First',
         ]);
         $this->seed(NcrLguSeeder::class);
         $this->assertSame(1727, LGU::query()->count());
         $this->assertDatabaseHas('lgu', [
-            'LGU_ID' => 'ncr-manila',
+            'LGU_ID' => 'ncr-caloocan-barangay-1',
             'LGU_Telephone_Number' => '1234567890',
             'Income_Class' => 'First',
         ]);

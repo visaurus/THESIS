@@ -48,15 +48,18 @@ class LoginController extends Controller
                 ->onlyInput('email');
         }
 
-        Auth::login($user);
         $request->session()->regenerate();
+        $request->session()->put('email_otp_user_id', $user->User_ID);
 
-        return redirect()->route($dashboardRoute);
+        app(EmailOtpController::class)->sendOtp($user);
+
+        return redirect()->route('email-otp.challenge');
     }
 
     public function logout(Request $request)
     {
         Auth::logout();
+        $request->session()->forget('email_otp_user_id');
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

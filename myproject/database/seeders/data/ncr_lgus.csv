@@ -1,21 +1,21 @@
 LGU_ID,LGU_Name,Type_Name,LGU_Parent_ID,LGU_Telephone_Number,Income_Class
-ncr-caloocan,Caloocan,City,,,
-ncr-las-pinas,"Las Piñas",City,,,
-ncr-makati,Makati,City,,,
-ncr-malabon,Malabon,City,,,
-ncr-mandaluyong,Mandaluyong,City,,,
-ncr-manila,Manila,City,,,
-ncr-marikina,Marikina,City,,,
-ncr-muntinlupa,Muntinlupa,City,,,
-ncr-navotas,Navotas,City,,,
-ncr-paranaque,Parañaque,City,,,
-ncr-pasay,Pasay,City,,,
-ncr-pasig,Pasig,City,,,
-ncr-pateros,Pateros,Municipality,,,
-ncr-quezon-city,"Quezon City",City,,,
-ncr-san-juan,"San Juan",City,,,
-ncr-taguig,Taguig,City,,,
-ncr-valenzuela,Valenzuela,City,,,
+ncr-caloocan,Caloocan,City,,,1st
+ncr-las-pinas,"Las Piñas",City,,,1st
+ncr-makati,Makati,City,,,1st
+ncr-malabon,Malabon,City,,,1st
+ncr-mandaluyong,Mandaluyong,City,,,1st
+ncr-manila,Manila,City,,,1st
+ncr-marikina,Marikina,City,,,1st
+ncr-muntinlupa,Muntinlupa,City,,,2nd
+ncr-navotas,Navotas,City,,,1st
+ncr-paranaque,Parañaque,City,,,1st
+ncr-pasay,Pasay,City,,,1st
+ncr-pasig,Pasig,City,,,1st
+ncr-pateros,Pateros,Municipality,,,1st
+ncr-quezon-city,"Quezon City",City,,,1st
+ncr-san-juan,"San Juan",City,,,2nd
+ncr-taguig,Taguig,City,,,1st
+ncr-valenzuela,Valenzuela,City,,,1st
 ncr-caloocan-barangay-1,"Barangay 1",Barangay,ncr-caloocan,,
 ncr-caloocan-barangay-10,"Barangay 10",Barangay,ncr-caloocan,,
 ncr-caloocan-barangay-100,"Barangay 100",Barangay,ncr-caloocan,,

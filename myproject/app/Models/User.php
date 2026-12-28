@@ -38,6 +38,9 @@ class User extends Authenticatable
         'Failed_Attempt_Count',
         'Locked_Until',
         'Account_Status',
+        'Email_OTP',
+        'Email_OTP_Expires_At',
+        'Email_OTP_Attempts',
     ];
 
     protected $hidden = [
@@ -51,6 +54,7 @@ class User extends Authenticatable
             'Created_At' => 'datetime',
             'Updated_At' => 'datetime',
             'Locked_Until' => 'datetime',
+            'Email_OTP_Expires_At' => 'datetime',
             'Password' => 'hashed',
         ];
     }

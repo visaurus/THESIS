@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\EmailOtpController;
 use App\Http\Controllers\Auth\SuperAdminController;
 use App\Http\Controllers\Auth\SystemAdminController;
 use App\Http\Controllers\AccountController;
@@ -11,7 +12,16 @@ Route::get('/', function () {
     return view('login');
 })->name('login');
 
-Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
+Route::post('/login', [LoginController::class, 'login'])
+    ->name('login.submit')
+    ->middleware('throttle:5,1');
+Route::get('/email-otp', [EmailOtpController::class, 'show'])->name('email-otp.challenge');
+Route::post('/email-otp', [EmailOtpController::class, 'verify'])
+    ->name('email-otp.verify')
+    ->middleware('throttle:5,1');
+Route::post('/email-otp/resend', [EmailOtpController::class, 'resend'])
+    ->name('email-otp.resend')
+    ->middleware('throttle:3,1');
 
 // for superadmin
 

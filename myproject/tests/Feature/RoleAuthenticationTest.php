@@ -4,15 +4,20 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Models\UserRole;
+use App\Mail\EmailOtpMail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class RoleAuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_login_redirects_each_role_to_its_dashboard(): void
+    public function test_login_requires_email_otp_before_redirecting_to_each_role_dashboard(): void
     {
+        Mail::fake();
+        $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class);
+
         $roles = [
             ['super_admin', 'Super Admin', 'superadmin.dashboard'],
             ['system_admin', 'System Admin', 'systemadmin.dashboard'],
@@ -33,10 +38,30 @@ class RoleAuthenticationTest extends TestCase
                 'User_Role_ID' => $roleId,
             ]);
 
-            $this->post(route('login.submit'), [
+            $response = $this->post(route('login.submit'), [
                 'email' => "{$roleId}@example.com",
                 'password' => 'test-password',
+            ]);
+
+            $response
+                ->assertRedirect(route('email-otp.challenge'))
+                ->assertSessionHas('email_otp_user_id');
+
+            $this->assertGuest();
+
+            $code = null;
+            Mail::assertSent(EmailOtpMail::class, function (EmailOtpMail $mail) use (&$code): bool {
+                $code = $mail->code;
+                return true;
+            });
+
+            $this->post(route('email-otp.verify'), [
+                'code' => $code,
             ])->assertRedirect(route($dashboardRoute));
+
+            $this->assertAuthenticatedAs(User::where('Email', "{$roleId}@example.com")->firstOrFail());
+
+            $this->post(route('logout'))->assertRedirect(route('login'));
         }
     }
 
@@ -87,7 +112,8 @@ class RoleAuthenticationTest extends TestCase
             'email' => 'inactive@example.com',
             'password' => 'test-password',
         ])
-            ->assertSessionHasErrors('email')
-            ->assertGuest();
+            ->assertSessionHasErrors('email');
+
+        $this->assertGuest();
     }
 }
