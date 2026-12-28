@@ -10,37 +10,102 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-.superadmin_sidebar, .systemadmin_sidebar, .chief_sidebar, .employee_sidebar, .lgu_sidebar{
-    position: sticky;
-    width: 250px;
-    top: 0;
-    height: 100vh;
-    padding: 20px;
-}
+@import "tailwindcss";
 
-.content{
-    flex: 1;
-    min-height: 100vh;
-    padding: 30px;
-}
+@layer components {
+    .app-shell {
+        display: flex;
+        min-height: 100vh;
+        background-color: #f4eff7;
+        color: #111827;
+    }
 
-.logout-form {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    z-index: 10;
-}
+    .app-sidebar {
+        width: 16rem; /* 256px */
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        color: #ffffff;
+        background: linear-gradient(180deg, #2e004f 0%, #4c007a 55%, #6a0099 100%);
+    }
 
-.logout-button {
-    padding: 8px 12px;
-    border: 0;
-    border-radius: 4px;
-    background: #b91c1c;
-    color: white;
-    cursor: pointer;
-}
+    .app-sidebar-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
 
-.wrapper{
-    display: flex;
-    align-items: flex-start;
+    .app-sidebar-avatar {
+        width: 4rem;
+        height: 4rem;
+        border-radius: 9999px;
+        background-color: #e5e7eb;
+        color: #4c007a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+    }
+
+    .app-sidebar-nav {
+        flex: 1;
+        padding: 1rem 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        overflow-y: auto;
+    }
+
+    .app-sidebar-link {
+        display: block;
+        padding: 0.625rem 1rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .app-sidebar-link:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .app-sidebar-link.is-active {
+        background-color: #ffc107;
+        color: #1f0036;
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .app-sidebar-footer {
+        padding: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .app-sidebar-logout {
+        width: 100%;
+        text-align: left;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.9);
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+    }
+
+    .app-sidebar-logout:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .app-main {
+        flex: 1;
+        padding: 1.5rem 2rem;
+        overflow-y: auto;
+    }
 }

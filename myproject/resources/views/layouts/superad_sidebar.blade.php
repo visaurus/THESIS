@@ -1,13 +1,14 @@
-@section('side')
-<div class="superadmin_sidebar">
-    <img>
-    <h2>Super Administrator</h2>
-    <h3>SUper Admin</h3>
+{{-- resources/views/layouts/superad_sidebar.blade.php --}}
+@include('layouts.sidebar_shell', [
+    'initials'  => 'SA',
+    'name'      => 'Super Administrator',
+    'roleLabel' => 'Super Administrator',
+])
 
-    <ul>
-        <li>
-            <a href="{{ route('superadmin.accounts.index') }}">Manage Accounts</a>
-        </li>
-    </ul>
-</div>
+@section('sidebar-nav')
+    @php $active = request()->routeIs('superadmin.dashboard'); @endphp
+    <a href="{{ route('superadmin.dashboard') }}"
+       class="block px-4 py-2.5 rounded-lg text-sm transition-colors {{ $active ? 'bg-[#ffc107] text-[#1f0036] font-semibold shadow-sm' : 'text-white/90 hover:bg-white/10' }}">
+        Dashboard
+    </a>
 @endsection
