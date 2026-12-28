@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\SuperAdminController;
 use App\Http\Controllers\Auth\SystemAdminController;
 use App\Http\Controllers\AccountController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\ProfileController;
 
 Route::get('/', function () {
     return view('login');
@@ -77,3 +78,8 @@ Route::middleware(['auth', 'role:lgu'])
 Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+//profile
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
+});

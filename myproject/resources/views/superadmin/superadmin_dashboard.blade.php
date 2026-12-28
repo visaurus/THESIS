@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-<div class="wrapper">
+<div>
     <h2>Dashboard</h2>
     <p>Welcome, Super Administrator.</p>
 </div>
