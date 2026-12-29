@@ -12,6 +12,8 @@ use App\Http\Controllers\Auth\ProfileController;
 use App\Http\Controllers\NewAppController;
 use App\Http\Controllers\AppHistoryController;
 use App\Http\Controllers\ChiefRecordsController;
+use App\Http\Controllers\EmployeeRecordsController;
+
 
 Route::get('/', function () {
     return view('login');
@@ -129,6 +131,9 @@ Route::middleware(['auth', 'role:ldmed employee'])
     ->group(function () {
         Route::view('/dashboard', 'employee.employee_dashboard')
             ->name('dashboard');
+
+        Route::get('/employee-records-manage', [EmployeeRecordsController::class, 'create'])
+            ->name('employee-records-manage');
     });
 
 // for lgu

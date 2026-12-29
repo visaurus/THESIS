@@ -13,7 +13,7 @@
         @include('layouts.systemad_sidebar')
     @elseif (in_array($role, ['superadmin', 'super_admin'], true))
         @include('layouts.superad_sidebar')
-    @elseif ($role === 'chief')
+    @elseif (in_array($role, ['chief', 'ldmed_chief'], true))
         @include('layouts.chief_sidebar')
     @elseif ($role === 'lgu')
         @include('layouts.lgu_sidebar')
@@ -38,6 +38,7 @@
         'superadmin'   => 'Super Admin',
         'super_admin'  => 'Super Admin',
         'chief'        => 'Chief',
+        'ldmed_chief'  => 'Chief',
         'lgu'          => 'LGU',
         'employee'     => 'Employee',
     ];

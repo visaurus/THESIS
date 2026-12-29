@@ -132,6 +132,45 @@ class RoleAuthenticationTest extends TestCase
             ->assertOk();
     }
 
+    public function test_chief_profile_displays_the_chief_sidebar(): void
+    {
+        $this->withoutVite();
+
+        UserRole::create([
+            'User_Role_ID' => 'ldmed_chief',
+            'Role_Name' => 'LDMED Chief',
+        ]);
+        $chief = User::factory()->create([
+            'User_Role_ID' => 'ldmed_chief',
+        ]);
+
+        $this->actingAs($chief)
+            ->get(route('profile'))
+            ->assertOk()
+            ->assertSee('Records Management')
+            ->assertSee('Chief');
+    }
+
+    public function test_employee_records_management_displays_the_employee_sidebar(): void
+    {
+        $this->withoutVite();
+
+        UserRole::create([
+            'User_Role_ID' => 'ldmed_employee',
+            'Role_Name' => 'LDMED Employee',
+        ]);
+        $employee = User::factory()->create([
+            'User_Role_ID' => 'ldmed_employee',
+        ]);
+
+        $this->actingAs($employee)
+            ->get(route('employee.employee-records-manage'))
+            ->assertOk()
+            ->assertSee('Records Management')
+            ->assertSee(route('employee.dashboard'))
+            ->assertDontSee(route('chief.dashboard'));
+    }
+
     public function test_inactive_accounts_cannot_log_in(): void
     {
         UserRole::create([
