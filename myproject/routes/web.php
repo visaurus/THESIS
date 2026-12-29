@@ -137,6 +137,10 @@ Route::middleware(['auth', 'role:lgu'])
 
         Route::get('/new-application', [NewAppController::class, 'create'])
             ->name('new-application');
+
+        Route::view('/req_guide', 'lgu.req_guide')
+            ->name('req_guide');
+
     });
 
 // logging out
