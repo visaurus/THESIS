@@ -10,6 +10,7 @@ use App\Http\Controllers\PasswordResetRequestController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\ProfileController;
 use App\Http\Controllers\NewAppController;
+use App\Http\Controllers\AppHistoryController;
 
 Route::get('/', function () {
     return view('login');
@@ -140,6 +141,9 @@ Route::middleware(['auth', 'role:lgu'])
 
         Route::view('/req_guide', 'lgu.req_guide')
             ->name('req_guide');
+
+        Route::get('/app_history', [AppHistoryController::class, 'viewHistory'])
+            ->name('app_history');
 
     });
 
