@@ -53,7 +53,10 @@ class LoginController extends Controller
 
         app(EmailOtpController::class)->sendOtp($user);
 
-        return redirect()->route('email-otp.challenge');
+        return redirect()->route('login')->with([
+            'otp_required' => true,
+            'otp_email' => $user->Email,
+        ]);
     }
 
     public function logout(Request $request)

@@ -88,7 +88,11 @@ class EmailOtpController extends Controller
 
         $this->sendOtp($user);
 
-        return back()->with('status', 'A new verification code was sent to your email.');
+        return redirect()->route('login')->with([
+            'otp_required' => true,
+            'otp_email' => $user->Email,
+            'status' => 'A new verification code was sent to your email.',
+        ]);
     }
 
     public function sendOtp(User $user): void

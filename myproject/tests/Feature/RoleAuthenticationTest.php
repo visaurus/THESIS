@@ -44,8 +44,17 @@ class RoleAuthenticationTest extends TestCase
             ]);
 
             $response
-                ->assertRedirect(route('email-otp.challenge'))
-                ->assertSessionHas('email_otp_user_id');
+                ->assertRedirect(route('login'))
+                ->assertSessionHas('email_otp_user_id')
+                ->assertSessionHas('otp_required', true)
+                ->assertSessionHas('otp_email', "{$roleId}@example.com");
+
+            $this->withoutVite()
+                ->get(route('login'))
+                ->assertOk()
+                ->assertSee('id="otpModal"', false)
+                ->assertSee('action="'.route('email-otp.verify').'"', false)
+                ->assertSee('name="code"', false);
 
             $this->assertGuest();
 

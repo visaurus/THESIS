@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <title>Login</title>
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
 
             <style>
                 body {
@@ -64,6 +65,10 @@
                     margin-bottom: 6px;
                 }
 
+                .login-field {
+                    margin-bottom: 18px;
+                }
+
                 .login-input {
                     width: 100%;
                     box-sizing: border-box;
@@ -106,8 +111,8 @@
 
                 <form action="/login" method="post" class="login-form">
                     @csrf
-                    <div class="text-left mb-[18px]">
-                        <label for="email" class="w-full px-[14px] py-[13px] rounded-[8px] border-0 text-[14px] font-[Arial,Helvetica,sans-serif] bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#ffb800]">
+                    <div class="login-field">
+                        <label for="email" class="login-label">
                             Email Address
                         </label>
                         <input
@@ -119,9 +124,8 @@
                             placeholder="Type your email"
                         />
                     </div>
-                    <br>
-                    <div class="text-left mb-[18px]">
-                        <label for="password" class="w-full px-[14px] py-[13px] rounded-[8px] border-0 text-[14px] font-[Arial,Helvetica,sans-serif] bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#ffb800]">
+                    <div class="login-field">
+                        <label for="password" class="login-label">
                             Password
                         </label>
                         <input
@@ -133,7 +137,6 @@
                             placeholder="Type your password"
                         />
                     </div>
-                    <br>
                     <button type="submit" class="login-submit">Login</button>
 
                     @error('email')
@@ -148,5 +151,6 @@
                 </form>
             </div>
         </main>
+        @include('auth.otp-modal')
     </body>
 </html>
