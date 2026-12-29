@@ -13,6 +13,10 @@ use App\Http\Controllers\NewAppController;
 use App\Http\Controllers\AppHistoryController;
 use App\Http\Controllers\ChiefRecordsController;
 use App\Http\Controllers\EmployeeRecordsController;
+use App\Http\Controllers\EmployeeReportsController;
+use App\Http\Controllers\ChiefReportsController;
+
+
 
 
 Route::get('/', function () {
@@ -121,6 +125,9 @@ Route::middleware(['auth', 'role:ldmed chief'])
 
         Route::get('/records-manage', [ChiefRecordsController::class, 'create'])
             ->name('records-manage');
+
+        Route::get('/chief-reports', [ChiefReportsController::class, 'create'])
+            ->name('chief-reports');
     });
 
 // for employee 
@@ -134,6 +141,9 @@ Route::middleware(['auth', 'role:ldmed employee'])
 
         Route::get('/employee-records-manage', [EmployeeRecordsController::class, 'create'])
             ->name('employee-records-manage');
+
+        Route::get('/employee-reports', [EmployeeReportsController::class, 'create'])
+            ->name('employee-reports');
     });
 
 // for lgu
