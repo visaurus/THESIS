@@ -16,6 +16,7 @@ class RoleAuthenticationTest extends TestCase
     public function test_login_requires_email_otp_before_redirecting_to_each_role_dashboard(): void
     {
         Mail::fake();
+        config(['auth.email_otp_enabled' => true]);
         $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class);
 
         $roles = [
@@ -72,6 +73,34 @@ class RoleAuthenticationTest extends TestCase
 
             $this->post(route('logout'))->assertRedirect(route('login'));
         }
+    }
+
+    public function test_login_can_skip_email_otp_when_disabled(): void
+    {
+        Mail::fake();
+        config(['auth.email_otp_enabled' => false]);
+
+        UserRole::create([
+            'User_Role_ID' => 'ldmed_employee',
+            'Role_Name' => 'LDMED Employee',
+        ]);
+        $user = User::factory()->create([
+            'Email' => 'employee@example.com',
+            'Password' => 'test-password',
+            'User_Role_ID' => 'ldmed_employee',
+        ]);
+
+        $this->post(route('login.submit'), [
+            'email' => 'employee@example.com',
+            'password' => 'test-password',
+        ])->assertRedirect(route('employee.dashboard'));
+
+        $this->assertAuthenticatedAs($user);
+        $this->assertDatabaseHas('users', [
+            'User_ID' => $user->User_ID,
+            'Email_OTP' => null,
+        ]);
+        Mail::assertNothingSent();
     }
 
     public function test_users_cannot_access_another_roles_dashboard(): void

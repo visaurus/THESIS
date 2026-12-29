@@ -49,6 +49,13 @@ class LoginController extends Controller
         }
 
         $request->session()->regenerate();
+
+        if (! config('auth.email_otp_enabled')) {
+            Auth::login($user);
+
+            return redirect()->route($dashboardRoute);
+        }
+
         $request->session()->put('email_otp_user_id', $user->User_ID);
 
         app(EmailOtpController::class)->sendOtp($user);

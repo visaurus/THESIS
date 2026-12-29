@@ -20,6 +20,8 @@ return [
         'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
     ],
 
+    'email_otp_enabled' => env('EMAIL_OTP_ENABLED', true),
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Guards
