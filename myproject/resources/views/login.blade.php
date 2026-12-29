@@ -139,6 +139,12 @@
                     @error('email')
                     <p>{{ $message }}</p>
                     @enderror
+                    @if (session('status'))
+                    <p role="status">{{ session('status') }}</p>
+                    @endif
+                    <p style="text-align: center; margin-top: 16px;">
+                        <a href="{{ route('password.request') }}" style="color: #ffffff;">Forgot password?</a>
+                    </p>
                 </form>
             </div>
         </main>

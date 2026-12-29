@@ -51,6 +51,14 @@ The local seed data uses `superadmin@example.com` with password `password`; this
 
 Fill in the requested account details and choose a temporary password of at least 12 characters. Choose an LGU for an LGU account. Super admins may assign any existing role, including system administrator; system admins may create LDMED Chief, LDMED Employee, and LGU accounts, but cannot create super or system administrator accounts. New accounts are active immediately. The temporary password is saved as a secure hash in `users.Password`.
 
+## Password recovery
+
+Run the new migrations with `php artisan migrate` before using password recovery. The login page's **Forgot password?** link emails eligible users a one-time link. LDMED Employee, LDMED Chief, LGU, and System Admin users submit a reason and a government ID image (JPG, PNG, or WebP) or PDF up to 5 MB. Files are stored on Laravel's private `local` disk, available only to authorized admins while the request is pending, and deleted after approval or rejection.
+
+Super Admins recover access with a one-time email code instead. Pending requests from LDMED Employee, LDMED Chief, and LGU accounts appear in both admin inboxes; System Admin requests appear only in the Super Admin inbox. Approval emails a one-time password reset link.
+
+Configure working SMTP settings and the public `APP_URL` in the environment so recovery emails can be delivered and their links point to the running app. Keep the private storage persistent and protected in deployed environments.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.

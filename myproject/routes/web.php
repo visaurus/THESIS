@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\EmailOtpController;
+use App\Http\Controllers\Auth\PasswordRecoveryController;
 use App\Http\Controllers\Auth\SuperAdminController;
 use App\Http\Controllers\Auth\SystemAdminController;
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\PasswordResetRequestController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\ProfileController;
 
@@ -14,6 +16,26 @@ Route::get('/', function () {
 
 Route::post('/login', [LoginController::class, 'login'])
     ->name('login.submit')
+    ->middleware('throttle:5,1');
+Route::get('/forgot-password', [PasswordRecoveryController::class, 'showRequestForm'])
+    ->name('password.request');
+Route::post('/forgot-password', [PasswordRecoveryController::class, 'start'])
+    ->name('password.email')
+    ->middleware('throttle:5,1');
+Route::get('/password/request/{token}', [PasswordRecoveryController::class, 'showRequestDetails'])
+    ->name('password.request.details');
+Route::post('/password/request/{token}', [PasswordRecoveryController::class, 'submitRequestDetails'])
+    ->name('password.request.submit')
+    ->middleware('throttle:5,1');
+Route::get('/password-recovery/otp', [PasswordRecoveryController::class, 'showOtpForm'])
+    ->name('password.otp.show');
+Route::post('/password-recovery/otp', [PasswordRecoveryController::class, 'verifyOtpAndReset'])
+    ->name('password.otp.verify')
+    ->middleware('throttle:5,1');
+Route::get('/password/reset/{token}', [PasswordRecoveryController::class, 'showResetForm'])
+    ->name('password.reset');
+Route::post('/password/reset', [PasswordRecoveryController::class, 'resetPassword'])
+    ->name('password.update')
     ->middleware('throttle:5,1');
 Route::get('/email-otp', [EmailOtpController::class, 'show'])->name('email-otp.challenge');
 Route::post('/email-otp', [EmailOtpController::class, 'verify'])
@@ -42,6 +64,15 @@ Route::middleware(['auth', 'role:super admin,super administrator'])
             ->name('accounts.status');
         Route::delete('/manage-accounts/{account}', [AccountController::class, 'destroy'])
             ->name('accounts.destroy');
+
+        Route::get('/password-requests', [PasswordResetRequestController::class, 'index'])
+            ->name('password-requests.index');
+        Route::get('/password-requests/{requestId}/government-id', [PasswordResetRequestController::class, 'downloadGovernmentId'])
+            ->name('password-requests.id');
+        Route::post('/password-requests/{requestId}/approve', [PasswordResetRequestController::class, 'approve'])
+            ->name('password-requests.approve');
+        Route::post('/password-requests/{requestId}/reject', [PasswordResetRequestController::class, 'reject'])
+            ->name('password-requests.reject');
     });
 
 // for systemadmin
@@ -63,6 +94,15 @@ Route::middleware(['auth', 'role:system admin,system administrator'])
             ->name('accounts.status');
         Route::delete('/manage-accounts/{account}', [AccountController::class, 'destroy'])
             ->name('accounts.destroy');
+
+        Route::get('/password-requests', [PasswordResetRequestController::class, 'index'])
+            ->name('password-requests.index');
+        Route::get('/password-requests/{requestId}/government-id', [PasswordResetRequestController::class, 'downloadGovernmentId'])
+            ->name('password-requests.id');
+        Route::post('/password-requests/{requestId}/approve', [PasswordResetRequestController::class, 'approve'])
+            ->name('password-requests.approve');
+        Route::post('/password-requests/{requestId}/reject', [PasswordResetRequestController::class, 'reject'])
+            ->name('password-requests.reject');
     });
 
 // for chief

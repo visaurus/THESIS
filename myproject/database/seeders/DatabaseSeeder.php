@@ -80,5 +80,33 @@ class DatabaseSeeder extends Seeder
                 ], $testUser),
             );
         }
+
+        # TEMPORARY ACCOUNT ONLY
+
+        $davidPassword = env('DAVID_SANTOS_SEED_PASSWORD');
+
+        if (! is_string($davidPassword) || $davidPassword === '') {
+            $this->command?->warn(
+                'Skipped David Santos account. Set DAVID_SANTOS_SEED_PASSWORD to seed it.',
+            );
+
+            return;
+        }
+
+        User::updateOrCreate(
+            ['Email' => 'santos.davidaaron06@gmail.com'],
+            [
+                'First_Name' => 'David',
+                'Middle_Name' => null,
+                'Surname' => 'Santos',
+                'Suffix_Name' => null,
+                'User_Address' => 'malabon',
+                'Phone_Number' => '09612581001',
+                'Password' => $davidPassword,
+                'User_Role_ID' => 'super_admin',
+                'LGU_ID' => null,
+                'Account_Status' => 'Active',
+            ],
+        );
     }
 }

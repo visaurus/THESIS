@@ -9,10 +9,13 @@ use App\Models\UserRole;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password as PasswordRule;
 use Illuminate\View\View;
+use RuntimeException;
 
 class AccountController extends Controller
 {
@@ -130,7 +133,20 @@ class AccountController extends Controller
 
     public function destroy(Request $request, int $account): RedirectResponse
     {
-        $this->manageableAccount($request->user(), $account)->delete();
+        $target = $this->manageableAccount($request->user(), $account);
+        $disk = Storage::disk('local');
+        $idPaths = DB::table('password_reset_requests')
+            ->where('user_id', $target->User_ID)
+            ->whereNotNull('government_id_path')
+            ->pluck('government_id_path');
+
+        foreach ($idPaths as $path) {
+            if (! $disk->delete($path) && $disk->exists($path)) {
+                throw new RuntimeException('The account has a stored government ID that could not be deleted.');
+            }
+        }
+
+        $target->delete();
 
         return redirect()
             ->route($this->accountsRoute($request->user()))
