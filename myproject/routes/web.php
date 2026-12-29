@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\ProfileController;
 use App\Http\Controllers\NewAppController;
 use App\Http\Controllers\AppHistoryController;
+use App\Http\Controllers\ChiefRecordsController;
 
 Route::get('/', function () {
     return view('login');
@@ -115,6 +116,9 @@ Route::middleware(['auth', 'role:ldmed chief'])
     ->group(function () {
         Route::view('/dashboard', 'chief.chief_dashboard')
             ->name('dashboard');
+
+        Route::get('/records-manage', [ChiefRecordsController::class, 'create'])
+            ->name('records-manage');
     });
 
 // for employee 
