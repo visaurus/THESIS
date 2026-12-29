@@ -1,6 +1,6 @@
 @php($isEditingThisAccount = (string) old('_editing_account') === (string) $account->User_ID)
 
-<dialog id="edit-account-dialog-{{ $account->User_ID }}" class="w-full max-w-3xl rounded-lg p-0 shadow-xl backdrop:bg-gray-900/50">
+<dialog id="edit-account-dialog-{{ $account->User_ID }}" class="m-auto w-[90vw] max-w-3xl rounded-xl bg-white p-5 shadow-xl backdrop:bg-black/50">
     <section class="max-h-[90vh] overflow-y-auto p-6">
         <header class="flex items-start justify-between gap-4">
             <div>

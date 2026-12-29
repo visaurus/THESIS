@@ -119,8 +119,8 @@
         </button>
     </div>
 
-    <dialog id="create-account-dialog" class="m-auto w-[-90%] max-w-md rounded-xl bg-white p-5 shadow-xl backdrop:bg-black/50">
-        <section class="max-h-[40vh] overflow-y-auto p-6">
+    <dialog id="create-account-dialog" class="m-auto w-[90vw] max-w-3xl rounded-xl bg-white p-5 shadow-xl backdrop:bg-black/50">
+        <section class="max-h-[90vh] overflow-y-auto p-6">
             <header class="flex items-start justify-between gap-4">
                 <div>
                     <h2 class="text-xl font-semibold text-gray-900">Create an account</h2>
