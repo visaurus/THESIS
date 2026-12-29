@@ -9,6 +9,7 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\PasswordResetRequestController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\ProfileController;
+use App\Http\Controllers\NewAppController;
 
 Route::get('/', function () {
     return view('login');
@@ -133,6 +134,9 @@ Route::middleware(['auth', 'role:lgu'])
     ->group(function () {
         Route::view('/dashboard', 'lgu.lgu_dashboard')
             ->name('dashboard');
+
+        Route::get('/new-application', [NewAppController::class, 'create'])
+            ->name('new-application');
     });
 
 // logging out
