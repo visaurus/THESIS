@@ -42,24 +42,99 @@
                     flex-direction: column;
                     align-items: center;
                 }
+
+                .login-logo {
+                    width: 96px;
+                    height: 96px;
+                    border-radius: 9999px;
+                    object-fit: contain;
+                    background: rgba(255, 255, 255, 0.95);
+                    padding: 4px;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+                }
+
+                .login-form {
+                    width: 100%;
+                }
+
+                .login-label {
+                    display: block;
+                    color: #ffffff;
+                    font-size: 14px;
+                    margin-bottom: 6px;
+                }
+
+                .login-input {
+                    width: 100%;
+                    box-sizing: border-box;
+                    padding: 13px 14px;
+                    border-radius: 8px;
+                    border: none;
+                    font-size: 14px;
+                    font-family: Arial, Helvetica, sans-serif;
+                    background: #ffffff;
+                    color: #111827;
+                }
+
+                .login-input:focus {
+                    outline: none;
+                    box-shadow: 0 0 0 2px #ffb800;
+                }
+
+                .login-submit {
+                    width: 100%;
+                    padding: 12px 24px;
+                    border-radius: 9999px;
+                    border: none;
+                    background: #ffb800;
+                    color: #1a002b;
+                    font-size: 15px;
+                    font-weight: 700;
+                    cursor: pointer;
+                }
+
+                .login-submit:hover {
+                    background: #e5a600;
+                }
             </style>
     </head>
     <body>
         <main class="login-page">
             <div class="login-card">
+                <img src="{{ asset('images/blgf-logo.png') }}" alt="BLGF Logo" class="login-logo">
                 <h1 class="title">BLGF</h1>
 
-                <form action="/login" method="post">
+                <form action="/login" method="post" class="login-form">
                     @csrf
-                    <label for="email">Email Address</label>
-                    <br><br>
-                    <input type="text" id="email" name="email" placeholder="Type your email">
-                    <br><br>
-                    <label for="password">Password</label>
-                    <br><br>
-                    <input type="password" id="password" name="password" placeholder="Type your password">
-                    <br><br>
-                    <button type="submit">Login</button>
+                    <div class="text-left mb-[18px]">
+                        <label for="email" class="w-full px-[14px] py-[13px] rounded-[8px] border-0 text-[14px] font-[Arial,Helvetica,sans-serif] bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#ffb800]">
+                            Email Address
+                        </label>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            required
+                            class="login-input"
+                            placeholder="Type your email"
+                        />
+                    </div>
+                    <br>
+                    <div class="text-left mb-[18px]">
+                        <label for="password" class="w-full px-[14px] py-[13px] rounded-[8px] border-0 text-[14px] font-[Arial,Helvetica,sans-serif] bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#ffb800]">
+                            Password
+                        </label>
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            required
+                            class="login-input"
+                            placeholder="Type your password"
+                        />
+                    </div>
+                    <br>
+                    <button type="submit" class="login-submit">Login</button>
 
                     @error('email')
                     <p>{{ $message }}</p>
